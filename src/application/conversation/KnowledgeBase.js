@@ -9,11 +9,26 @@
 const KNOWLEDGE = {
   // 🏢 UBICACIÓN Y SEDES
   ubicacion: `
-Sedes físicas de CelRed en Colombia:
-- Sede Principal Cali: Centro Comercial Pasarela, Local 142. Dirección: Avenida Estación # 5N-25, Cali.
-- Sede Cali Sur: Centro Comercial Cosmocentro, Local 201. Dirección: Calle 5 # 50-103, Cali.
-- Sede Bogotá Norte: Centro Comercial Unicentro, Local 345. Dirección: Carrera 15 # 124-30, Bogotá.
-- Sede Bogotá Centro: Centro Comercial Gran San, Local 118. Dirección: Calle 10 # 10-63, Bogotá.
+Nuestras sedes físicas de CelRed en Colombia:
+
+📍 DEPARTAMENTO DE PUTUMAYO:
+- Puerto Asís: Calle 10 # 24-18, Barrio El Carmen.
+- Mocoa: Carrera B # 11-138, Avenida Colombia.
+- La Hormiga: Calle 7 # 5-19, frente a la Alcaldía (Valle del Guamuez).
+- Orito: Carrera 11 # 7-29, Barrio Marco Fidel Suárez.
+
+📍 DEPARTAMENTO DE NARIÑO:
+- Ipiales (Ed. Markus): Carrera 6 # 13-05, Esquina Edificio Markus.
+- Ipiales (CC Zafiro): Centro Comercial Zafiro, Local 123 (Carrera 6 # 11-51).
+- Ipiales (CC Victoria Plaza): Centro Comercial Victoria Plaza, Local 101A (Carrera 7 # 9-39).
+- Pasto (Local 1): Calle 16 # 23-82, Local 1.
+- Pasto (CC Liceo): Centro Comercial Liceo, Local 103 (Calle 19 # 27-54).
+- Pasto (CC Sebastián de Belalcázar): Centro Comercial Sebastián de Belalcázar, Local 6A.
+- Túquerres: Carrera 14 con Calle 20, Esquina.
+
+📍 DEPARTAMENTO DE ANTIOQUIA:
+- Medellín: Centro Comercial Premium Plaza, Local 1301.
+
 *Nota:* Hacemos envíos nacionales asegurados a cualquier rincón de Colombia.
 `.trim(),
 
@@ -98,7 +113,7 @@ Información para clientes reportados en Datacrédito o Centrales de Riesgo:
 - ¡Pero no te preocupes! Tenemos opciones especiales para ti si buscas Android:
   - **CREDIMOVIL**: Financiamos con una cuota inicial baja (desde el 10%) y NO consultan reportes.
   - **KREDIYA / PAYJOY**: Financiamos con cuota inicial (desde el 30%) y garantizamos la aprobación sin importar tu historial o reportes en centrales de riesgo.
-  - El saldo restante lo pagas en cómodas cuotas semanales o quincenales.
+  - El saldo restante lo pagas en cómodas cuotas quincenales o mensuales.
 - Si buscas iPhone y estás reportado, la plataforma **UNO+1** evalúa cada caso individualmente requiriendo una inicial del 20% al 30%.
 `.trim(),
 

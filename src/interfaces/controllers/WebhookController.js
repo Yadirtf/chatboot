@@ -29,7 +29,11 @@ async function handleWebhook(req, res) {
     }
   } catch (err) {
     console.error(`[WebhookController] Error:`, err);
-    await sendMessage(from, '⚠️ Ocurrió un error. Por favor intenta de nuevo en un momento.');
+    try {
+      await sendMessage(from, '⚠️ Ocurrió un error. Por favor intenta de nuevo en un momento.');
+    } catch (fallbackErr) {
+      console.error(`[WebhookController] Error enviando mensaje de error fallback:`, fallbackErr.message);
+    }
   }
 }
 

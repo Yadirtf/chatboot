@@ -123,12 +123,42 @@ async function findByPhoneTypeAndPlatform(phoneType, platform, condition = null)
  * Búsqueda parcial de modelo en todas las plataformas.
  * @returns {Product[]}
  */
-async function searchByModel(query, platform = null) {
+async function searchByModel(query, platform = null, phoneType = null) {
   const db = await getDb();
-  let sql = "SELECT * FROM products WHERE UPPER(model) LIKE UPPER(?)";
-  const cleanQuery = query.trim().replace(/\s+/g, '%');
-  const p = [`%${cleanQuery}%`];
-  if (platform) { sql += ' AND platform = ?'; p.push(platform); }
+  
+  // Limpiar y dividir la consulta en términos individuales
+  const rawTerms = query.trim().split(/\s+/);
+  const stopWords = new Set([
+    'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 
+    'de', 'del', 'con', 'para', 'en', 'y', 'a', 'o', 'u',
+    'celular', 'telefono', 'teléfono', 'celulares', 'telefonos', 'teléfonos'
+  ]);
+  
+  const terms = rawTerms
+    .map(t => t.replace(/[^a-zA-Z0-9+]/g, '').trim()) // remove punctuation except '+'
+    .filter(t => t.length > 0 && !stopWords.has(t.toLowerCase()));
+
+  // Si no quedan términos válidos tras el filtro, usar los términos originales
+  const finalTerms = terms.length > 0 ? terms : rawTerms.filter(t => t.trim().length > 0);
+
+  let sql = "SELECT * FROM products WHERE 1=1";
+  const p = [];
+
+  for (const term of finalTerms) {
+    sql += " AND UPPER(model) LIKE ?";
+    p.push(`%${term.toUpperCase()}%`);
+  }
+
+  if (platform) {
+    sql += ' AND platform = ?';
+    p.push(platform);
+  }
+
+  if (phoneType) {
+    sql += ' AND phone_type = ?';
+    p.push(phoneType);
+  }
+
   sql += ' ORDER BY platform, price ASC';
   return _all(db, sql, p).map(rowToProduct);
 }

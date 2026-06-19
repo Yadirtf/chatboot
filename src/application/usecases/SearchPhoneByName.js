@@ -10,9 +10,9 @@ const repo     = require('../../infrastructure/db/SqliteRepository');
  * @param {string} [params.platform] - Filtrar por plataforma (opcional)
  * @returns {Product[]}
  */
-async function searchPhoneByName({ query, platform = null }) {
+async function searchPhoneByName({ query, platform = null, phoneType = null }) {
   if (!query || query.trim().length < 2) return [];
-  return repo.searchByModel(query.trim(), platform);
+  return repo.searchByModel(query.trim(), platform, phoneType);
 }
 
 module.exports = { searchPhoneByName };

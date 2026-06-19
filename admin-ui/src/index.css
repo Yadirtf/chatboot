@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-cyber-bg: #080c14;
+  --color-cyber-card: #111827;
+  --color-cyber-border: #1f2937;
+  --color-cyber-accent: #6366f1;
+  --color-cyber-emerald: #10b981;
+  --color-cyber-blue: #0ea5e9;
+  --color-cyber-amber: #f59e0b;
+  --color-cyber-rose: #f43f5e;
+  
+  --font-sans: 'Inter', 'system-ui', 'sans-serif';
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-cyber-bg);
+  color: #f3f4f6;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Cyber glowing animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 18px rgba(99, 102, 241, 0.7), 0 0 25px rgba(99, 102, 241, 0.3);
+  }
+}
+
+.glow-text {
+  animation: pulse-glow 3s infinite;
+}
+
+.glow-shadow {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+.glow-shadow-success {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
